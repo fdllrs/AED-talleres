@@ -59,7 +59,7 @@ public class ABB<T extends Comparable<T>> implements Conjunto<T> {
 
 
     private Nodo busquedaRecursiva(Nodo actual, T elem){
-        if (actual == null || actual.valor.compareTo(elem) == 0){ return actual;}
+        if (actual == null || actual.valor.equals(elem)){ return actual;}
 
         if (elem.compareTo(actual.valor) > 0){
             if(actual.der == null){return actual;}
@@ -112,7 +112,7 @@ public class ABB<T extends Comparable<T>> implements Conjunto<T> {
 
         Nodo posicion =  busquedaRecursiva(this.raiz, elem);
 
-        if (posicion.valor == elem){
+        if (posicion.valor.equals(elem)){
             return;}
         
         actualizarMaximoYMinimo(nodo);
@@ -145,15 +145,15 @@ public class ABB<T extends Comparable<T>> implements Conjunto<T> {
     public void eliminar(T elem){
         Nodo nodo = busquedaRecursiva(raiz, elem);
 
-        if(nodo.valor.compareTo(elem) != 0){return;}
+        if(!nodo.valor.equals(elem)){return;}
 
         
         if(esHoja(nodo)){
             cardinal--;
-            if(nodo == raiz){raiz = null;}
+            if(nodo.equals(raiz)){raiz = null;}
             
-            if(nodo.raiz.izq == nodo){nodo.raiz.izq = null;}
-            else if(nodo.raiz.der == nodo){nodo.raiz.der = null;}
+            if(nodo.raiz.izq.equals(nodo)){nodo.raiz.izq = null;}
+            else if(nodo.raiz.der.equals(nodo)){nodo.raiz.der = null;}
 
             nodo.raiz = null;
             
@@ -168,7 +168,7 @@ public class ABB<T extends Comparable<T>> implements Conjunto<T> {
             if(nodo.der != null){hijo = nodo.der;}
             else{hijo = nodo.izq;}
             
-            if(nodo == raiz){
+            if(nodo.equals(raiz)){
                 raiz = hijo;
                 return;
             }
@@ -177,8 +177,8 @@ public class ABB<T extends Comparable<T>> implements Conjunto<T> {
             }
 
 
-            if(nodo.raiz.izq == nodo){nodo.raiz.izq = hijo;}
-            else if(nodo.raiz.der == nodo){nodo.raiz.der = hijo;}
+            if(nodo.raiz.izq.equals(nodo)){nodo.raiz.izq = hijo;}
+            else if(nodo.raiz.der.equals(nodo)){nodo.raiz.der = hijo;}
 
 
             nodo.raiz = null;
